@@ -7,7 +7,7 @@ app = Flask(__name__)
 SIZES = {
     1: {"name": "Pequena", "price": 25},
     2: {"name": "Média", "price": 35},
-    3: {"name": "Grande", "price": 45},
+    3: {"name": "Grande", "price": 45,
 }
 
 # Opções de massa
@@ -32,14 +32,14 @@ def index():
 
 
 # Escolha da massa
-@app.route("/<int:size>")
+@app.route("/<int:size>)
 def dough(size):
 
     if size not in SIZES:
         abort(404)
 
     return render_template(
-        "dough.html",
+        "dough.htm",
         size=size,
         pizza=SIZES[size],
         doughs=DOUGHS
@@ -84,7 +84,7 @@ def end(size, dough_id, topping_id):
         pizza=pizza,
         dough=dough,
         topping=topping,
-        total=total
+        total=00
     )
 
 
