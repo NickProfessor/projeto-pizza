@@ -1,5 +1,5 @@
 
-from flask import Flask, render_template, abort
+from flask import Flask, render_template, abort, request
 
 app = Flask(__name__)
 
@@ -87,6 +87,31 @@ def end(size, dough_id, topping_id):
         total=total
     )
 
+# Cria uma rota que aceita requisições GET e POST
+@app.route("/contato", methods=["GET", "POST"])
+def contato():
+
+    # Verifica se o usuário enviou o formulário
+    if request.method == "POST":
+
+        # Recupera os dados enviados pelo formulário HTML
+        # Dica: esses nomes precisam corresponder aos atributos name dos campos
+        nome = request.form["nome"]
+        email = request.form["email"]
+        mensagem = request.form["mensagem"]
+
+        # Exibe uma página de confirmação
+        # Enviamos os dados recebidos para o template HTML
+        return render_template(
+            "formulario_enviado.html",
+            nome=nome,
+            email=email,
+            mensagem=mensagem
+        )
+
+    # Se a requisição não for POST, apresenta o formulário
+    # Explore: qual método HTTP é utilizado quando acessamos uma página normalmente?
+    return render_template("contato.html")
 
 if __name__ == "__main__":
     app.run(debug=True)
