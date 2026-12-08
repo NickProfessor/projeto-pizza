@@ -99,7 +99,10 @@ def contato():
         nome = request.form["nome"]
         email = request.form["email"]
         mensagem = request.form["mensagem"]
-
+        with open('form.txt', 'a') as f:
+            f.write(nome + '\n')
+            f.write(email + '\n')
+            f.write(mensagem + '\n')
         # Exibe uma página de confirmação
         # Enviamos os dados recebidos para o template HTML
         return render_template(
