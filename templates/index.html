@@ -5,30 +5,30 @@
 {% block content %}
 
 <section class="intro">
-  <span class="tag">CARDÁPIO DIGITAL</span>
+    <span class="tag">CARDÁPIO DIGITAL</span>
 
-  <h1>Qual será o tamanho da sua pizza?</h1>
+    <h1>Qual será o tamanho da sua pizza?</h1>
 
-  <p>Escolha o tamanho ideal para matar sua fome!</p>
+    <p>Escolha o tamanho ideal para matar sua fome!</p>
 </section>
 
 <div class="cards">
 
-  {% for id, size in sizes.items() %}
+    {% for id, size in sizes.items() %}
 
-  <a href="{{ url_for('dough', size=id) }}" class="card">
+    <a href="{{ url_for('dough', size=id) }}" class="card">
 
-    <div class="card-icon">🍕</div>
+        <div class="card-icon">🍕</div>
 
-    <h2>{{ size.name }}</h2>
+        <h2>{{ size.name }}</h2>
 
-    <p class="price">R$ {{ "%.2f"|format(size.price) }}</p>
+        <p class="price">R$ {{ "%.2f"|format(size.price) }}</p>
 
-    <span class="card-button">Escolher tamanho</span>
+        <span class="card-button">Escolher tamanho</span>
 
-  </a>
+    </a>
 
-  {% endfor %}
+    {% endfor %}
 
 </div>
 
