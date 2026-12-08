@@ -97,7 +97,7 @@ def contato():
         # Recupera os dados enviados pelo formulário HTML
         # Dica: esses nomes precisam corresponder aos atributos name dos campos
         nome = request.form["nome"]
-        email = request.form["email"]
+        # ⭐?
         mensagem = request.form["mensagem"]
 
         # Exibe uma página de confirmação
@@ -105,7 +105,7 @@ def contato():
         return render_template(
             "formulario_enviado.html",
             nome=nome,
-            email=email,
+            # ⭐?
             mensagem=mensagem
         )
 
